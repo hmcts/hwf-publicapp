@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## 2026-11-30 (gem-updates-v80)
 
 - Security and routine gem/npm updates incl. webmock 4 (rejects a bare `to_raise`); puma, websocket-driver, jwt and rubyzip fixes plus json and dev/test gems applied under 7 days old, cucumber 12 blocked by cucumber-rails.
+## 2026-11-20 (changelog-union-merge)
+
+### Changed
+
+- `CHANGELOG.md` now uses Git's built-in `union` merge driver (`.gitattributes`). Every branch adds its entry at the top, so merges used to conflict each time; union keeps both blocks. Order between same-day entries isn't guaranteed, and edits to the same existing entry can interleave, so glance at the file after a merge.
+## 2026-11-27 (rst-8816-links)
+
+- Static error pages (400/404/422/500) link the EX160 form to its GOV.UK publication page instead of the retired S3 PDF.
 
 ## 2026-11-24 (sentry-release-revision)
 
