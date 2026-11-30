@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
+## 2026-11-30 (gem-updates-v80)
+
+- Security and routine gem/npm updates incl. webmock 4 (rejects a bare `to_raise`); puma, websocket-driver, jwt and rubyzip fixes plus json and dev/test gems applied under 7 days old, cucumber 12 blocked by cucumber-rails.
+
 ## 2026-11-24 (sentry-release-revision)
 
 - Sentry events carry the git commit as release (`publicapp@<sha>`, from a `REVISION` file the pipeline writes before the image build), replacing the never-set `APPVERSION` that left every release "unknown"; the CI test hook now runs `bundle check` first, because its `bundle install` raced the parallel image build over `vendor/bundle/.../bundler.lock`.

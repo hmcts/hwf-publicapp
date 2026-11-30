@@ -33,7 +33,7 @@ RSpec.describe SubmitApplication do
 
     context 'when the connection can not be established' do
       before do
-        stub_request(:get, request_path).to_raise
+        stub_request(:get, request_path).to_raise(Errno::ECONNREFUSED)
       end
 
       it { is_expected.to be false }
