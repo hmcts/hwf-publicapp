@@ -9,8 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Added "send evidence of a qualifying benefit" paragraph to the checklist and benefits pages, English and Welsh.
 ## 2026-12-01 (gem-updates-v81)
+## 2026-12-02 (gem-updates-v81)
 
-- Gem updates; puma bug-fix release and websocket gems applied under 7 days old, tilt 2.10 held until it is a week old.
+- Gem updates; crass security fix, puma and websocket bug-fix releases applied under 7 days old, tilt 2.10 and playwright held as too new.
 
 ## 2026-11-30 (gem-updates-v80)
 
