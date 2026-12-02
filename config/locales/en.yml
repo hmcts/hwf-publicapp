@@ -483,6 +483,7 @@ en:
           details: "We’ll contact the Department for Work and Pensions to confirm that you are (or were) getting one of these benefits. We may also contact you if we need to see additional evidence."
         summary: Help with benefits
       list:
+        evidence: "If you receive a qualifying benefit, please send evidence of this with your application."
         header: "Please carefully check the table below to identify if you are (or were at the time you paid your fee) receiving any of the following benefits:"
         check_1: "If you are receiving one of the benefits listed in column 1, select ‘Yes’."
         check_2: "There are some benefits with similar names listed in column 2. If you are receiving one of these benefits, select 'No'."
@@ -1230,6 +1231,7 @@ en:
       heading: 'Important: read before you start'
       sections:
         - parts:
+            - p: 'If you receive a qualifying benefit, please send evidence of this with your application.'
             - p: 'You should use this online service when you are ready to make your court or tribunal application.'
             - p: 'It will provide you with a Help with Fees reference number you should send to the court or tribunal as part of your claim within 28 days. If it is received later, it may be rejected and you will need to make a new Help with Fees application.'
             - p: 'Refund applications must be submitted within 3 months of paying the fee. If your application is rejected as the Help with Fees reference number is more than 28 days old, this may affect the amount of time you have left to be eligible for a refund.'
