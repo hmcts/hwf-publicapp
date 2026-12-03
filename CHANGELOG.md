@@ -5,13 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
+## 2026-12-03 (gem-updates-v81)
+
+- Gem and npm updates; crass security fix, puma, websocket and playwright bug-fix releases applied under 7 days old, tilt, globalid and webmock held as too new.
+
 ## 2026-12-02 (rst-8923-in-0253923-update)
 
 - Added "send evidence of a qualifying benefit" paragraph to the checklist and benefits pages, English and Welsh.
-## 2026-12-01 (gem-updates-v81)
-## 2026-12-02 (gem-updates-v81)
-
-- Gem updates; crass security fix, puma and websocket bug-fix releases applied under 7 days old, tilt 2.10 and playwright held as too new.
 
 ## 2026-11-30 (gem-updates-v80)
 
