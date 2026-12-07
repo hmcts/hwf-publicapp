@@ -29,6 +29,6 @@
   },
   "packageManager": "yarn@4.19.0",
   "devDependencies": {
-    "playwright": "^1.65.1"
+    "playwright": "^1.65.2"
   }
 }
