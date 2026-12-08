@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
+## 2026-12-08 (visual-proof)
+
+- Added a PROOF=1 Cucumber hook that records slowed-down Playwright videos per scenario, used by the hwf visual-proof skill to prove UI changes.
+
 ## 2026-12-03 (gem-updates-v81)
 
 - Gem and npm updates; crass security fix, puma, websocket and playwright bug-fix releases applied under 7 days old, tilt, globalid and webmock held as too new.
