@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
+## 2026-12-08 (gem-updates-v83)
+
+- Security and routine gem updates; Trix XSS fix applied under 7 days old, other fresh prod gems and webpack-cli (Yarn quarantine) held for the next run.
+
 ## 2026-12-08 (visual-proof)
 
 - Added a PROOF=1 Cucumber hook that records slowed-down Playwright videos per scenario, used by the hwf visual-proof skill to prove UI changes.
