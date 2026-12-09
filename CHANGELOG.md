@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
+## 2026-12-09 (jenkins-infrastructure-2.17.0)
+
+- Jenkins Infrastructure library 2.16.0 → 2.17.0.
+
 ## 2026-12-08 (gem-updates-v83)
 
 - Security and routine gem updates; Trix XSS fix applied under 7 days old, other fresh prod gems and webpack-cli (Yarn quarantine) held for the next run.
