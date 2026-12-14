@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-14 (gem-updates-v84)
+
+- Routine gem/npm updates; puma 8.2 and rexml/trix/uri fix releases applied under 7 days old, cucumber 12 held (multi_test 2 no longer stops Minitest autorun, failing the run).
+
 ## 2026-12-11 (rst-8949-confirmation-expired-session)
 
 - Confirmation page shows the session expired message instead of a 500 when the saved answers have expired (Sentry HWF-PUBLIC-PROD-1Y, 5Q).
