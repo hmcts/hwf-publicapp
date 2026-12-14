@@ -1,6 +1,7 @@
 class ConfirmationsController < ApplicationController
   before_action :validate_app_id
   before_action :redirect_if_storage_unstarted
+  before_action :redirect_if_answers_expired
   after_action :suppress_browser_cache
 
   def show
@@ -25,6 +26,11 @@ class ConfirmationsController < ApplicationController
   end
 
   private
+
+  # see CHANGELOG.md (rst-8949-confirmation-expired-session)
+  def redirect_if_answers_expired
+    expired_redirect if online_application.applying_method.nil? && !online_application.refund
+  end
 
   def prepare_view
     @online_application = online_application

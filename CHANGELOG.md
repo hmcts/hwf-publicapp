@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-11 (rst-8949-confirmation-expired-session)
+
+- Confirmation page shows the session expired message instead of a 500 when the saved answers have expired (Sentry HWF-PUBLIC-PROD-1Y, 5Q).
+
 ## 2026-12-09 (jenkins-infrastructure-2.17.0)
 
 - Jenkins Infrastructure library 2.16.0 → 2.17.0.

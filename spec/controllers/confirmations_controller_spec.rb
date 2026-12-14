@@ -1,9 +1,21 @@
 require 'rails_helper'
 
 RSpec.describe ConfirmationsController do
+  shared_examples 'a redirect with the session expired message' do
+    before { make_request }
+
+    it 'redirects to the home page' do
+      expect(response).to redirect_to(root_path)
+    end
+
+    it 'shows the session expired message' do
+      expect(flash[:error]).to eql(I18n.t('session.expired_message'))
+    end
+  end
+
   let(:session) { double }
   let(:app_id) { SecureRandom.uuid }
-  let(:online_application) { instance_double(OnlineApplication, benefits: true) }
+  let(:online_application) { instance_double(OnlineApplication, benefits: true, applying_method: 'online', refund: false) }
   let(:result) { { result: true, message: 'HWF-010101' } }
   let(:storage_started) { true }
   let(:storage) { instance_double(Storage, submission_result: result, started?: storage_started, clear: true) }
@@ -76,10 +88,6 @@ RSpec.describe ConfirmationsController do
     end
 
     context 'when parameters are missing' do
-      before do
-        allow(online_application).to receive_messages(applying_method: nil, refund: false)
-      end
-
       it 'does not raise an error' do
         post :create, params: { app_id: app_id }
         expect(response).to render_template(:show)
@@ -146,6 +154,29 @@ RSpec.describe ConfirmationsController do
       it 'redirects to the home page' do
         expect(response).to redirect_to(root_path)
       end
+    end
+  end
+
+  # the saved answers expire before the session does, leaving an empty application
+  describe 'when the saved answers have expired' do
+    let(:online_application) { instance_double(OnlineApplication, applying_method: nil, refund: nil) }
+
+    context 'with POST #create' do
+      let(:make_request) { post :create, params: { app_id: app_id } }
+
+      it_behaves_like 'a redirect with the session expired message'
+    end
+
+    context 'with GET #show' do
+      let(:make_request) { get :show, params: { app_id: app_id } }
+
+      it_behaves_like 'a redirect with the session expired message'
+    end
+
+    context 'with GET #refund' do
+      let(:make_request) { get :refund, params: { app_id: app_id } }
+
+      it_behaves_like 'a redirect with the session expired message'
     end
   end
 end
