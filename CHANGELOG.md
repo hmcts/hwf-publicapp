@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-29 (gem-updates-v85)
+
+- Security and routine gem/npm updates; old npm resolutions pins removed as they blocked fixes, Sass 2 needed calc() in the font mixins, redis-client held (redis needs 0.31.0), cucumber 12 still held.
+
 ## 2026-12-14 (gem-updates-v84)
 
 - Routine gem/npm updates; puma 8.2 and rexml/trix/uri fix releases applied under 7 days old, cucumber 12 held (multi_test 2 no longer stops Minitest autorun, failing the run).
