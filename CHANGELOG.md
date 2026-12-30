@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## 2026-12-30 (public-app-security-updates)
 
-- Logs no longer contain the address lookup OAuth token or applicants' form answers, a failed token request is logged and retried instead of cached, applications the staff app fails to save are reported to Sentry, name/address/identifier checks cover every line of the input, Google Tag Manager never loads without cookie consent, and submitting unchanged answers again no longer creates a second application.
+- Logs no longer contain the address lookup OAuth token or applicants' form answers, a failed token request is logged and retried instead of cached, applications the staff app fails to save are reported to Sentry, name/address/identifier checks cover every line of the input, Google Tag Manager never loads without cookie consent, submitting unchanged answers again no longer creates a second application, and the technical help form is limited to 5 requests per visitor in 10 minutes, with length and email checks.
 
 ## 2026-12-14 (gem-updates-v84)
 

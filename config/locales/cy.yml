@@ -223,10 +223,14 @@ cy:
           attributes:
             description:
               blank: Disgrifiwch beth hoffech chi siarad amdano.
+              too_long: Rhaid i'r disgrifiad fod yn 2,000 o nodau neu lai
             name:
               blank: Rhowch enw dilys.
+              too_long: Rhaid i'r enw fod yn llai na 100 o nodau
             email:
               blank: Rhowch gyfeiriad e-bost dilys.
+              invalid: Rhowch gyfeiriad e-bost dilys
+              too_long: Rhaid i'r e-bost fod yn llai na 100 o nodau
         forms/home_office:
           attributes:
             ho_number:
@@ -474,6 +478,7 @@ cy:
       link: helpwch ni i wella (agor mewn ffenestr newydd)
       text_html: Rhowch eich barn i ni a %{link}.
     title: Gofynnwch am help technegol
+    too_many: Rydych wedi gofyn am help gormod o weithiau. Arhoswch 10 munud, yna rhowch gynnig arall arni.
   optional: "(Dewisol)"
   questions:
     edit:

@@ -2,6 +2,7 @@ require 'rails_helper'
 
 RSpec.describe HelpRequestsController do
   before do
+    Rails.cache.clear # resets the rate limit
     allow(Forms::HelpRequest).to receive(:new).and_return(form)
   end
 

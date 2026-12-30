@@ -1,4 +1,7 @@
 class HelpRequestsController < ApplicationController
+  # Per visitor IP address, see CHANGELOG.md
+  rate_limit to: 5, within: 10.minutes, only: :create, with: :too_many_requests
+
   def new
     form
   end
@@ -16,6 +19,12 @@ class HelpRequestsController < ApplicationController
   end
 
   private
+
+  def too_many_requests
+    form.update_attributes(help_request_params)
+    form.errors.add(:description, I18n.t('help_requests.too_many'))
+    render :new, status: :too_many_requests
+  end
 
   def form
     @form ||= Forms::HelpRequest.new

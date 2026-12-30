@@ -214,10 +214,14 @@ en:
           attributes:
             description:
               blank: Describe what you'd like to talk about.
+              too_long: The description must be 2,000 characters or less
             name:
               blank: Enter a valid name.
+              too_long: The name must be less than 100 characters
             email:
               blank: Please provide a valid email address.
+              invalid: Please enter a valid email address
+              too_long: Email must be less than 100 characters
         forms/income_amount:
           attributes:
             amount:
@@ -464,6 +468,7 @@ en:
       link: help us improve (opens in a new tab)
       text_html: Tell us what you think and %{link}.
     title: Ask for technical help
+    too_many: You have asked for help too many times. Wait 10 minutes, then try again.
   optional: "(Optional)"
   questions:
     edit:
