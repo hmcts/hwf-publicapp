@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## 2026-12-30 (public-app-security-updates)
 
-- Address lookup no longer writes its OAuth access token to the logs, and a failed token request is logged and retried instead of cached.
+- Logs no longer contain the address lookup OAuth token or applicants' form answers, and a failed token request is logged and retried instead of cached.
 
 ## 2026-12-14 (gem-updates-v84)
 
