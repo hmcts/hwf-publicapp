@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Logs no longer contain the address lookup OAuth token or applicants' form answers, a failed token request is logged and retried instead of cached, applications the staff app fails to save are reported to Sentry, name/address/identifier checks cover every line of the input, Google Tag Manager never loads without cookie consent, submitting unchanged answers again no longer creates a second application, and the technical help form is limited to 5 requests per visitor in 10 minutes, with length and email checks.
 
+## 2026-12-29 (gem-updates-v85)
+
+- Security and routine gem/npm updates; old npm resolutions pins removed as they blocked fixes, Sass 2 needed calc() in the font mixins, redis-client held (redis needs 0.31.0), cucumber 12 still held.
+
 ## 2026-12-14 (gem-updates-v84)
 
 - Routine gem/npm updates; puma 8.2 and rexml/trix/uri fix releases applied under 7 days old, cucumber 12 held (multi_test 2 no longer stops Minitest autorun, failing the run).
