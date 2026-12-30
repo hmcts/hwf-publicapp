@@ -33,8 +33,8 @@ RSpec.describe Forms::Dependent do
       end
 
       context 'when children_number is supplied as a number' do
-        context 'when it is over 50' do
-          let(:children_number) { '51' }
+        context 'when it is over 99' do
+          let(:children_number) { '100' }
 
           it { is_expected.not_to be_valid }
         end
@@ -45,8 +45,8 @@ RSpec.describe Forms::Dependent do
           it { is_expected.not_to be_valid }
         end
 
-        context 'when it is 50' do
-          let(:children_number) { '50' }
+        context 'when it is 99' do
+          let(:children_number) { '99' }
 
           it { is_expected.to be_valid }
         end

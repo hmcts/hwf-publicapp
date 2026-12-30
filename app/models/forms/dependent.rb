@@ -2,7 +2,7 @@ module Forms
   class Dependent < Base
     include ActiveModel::Validations::Callbacks
 
-    MAXIMUM_CHILDREN = 50
+    MAXIMUM_CHILDREN = 99
     AGE_BANDS = %w[one two].freeze
 
     attribute :children, :boolean

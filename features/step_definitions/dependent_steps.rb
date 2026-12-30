@@ -20,15 +20,15 @@ When(/^I submit the form with four children$/) do
   dependent_page.submit_child_bands
 end
 
-When(/^I submit the form with 50 children and one age range$/) do
-  dependent_page.content.children_number.select 50
+When(/^I submit the form with 99 children and one age range$/) do
+  dependent_page.content.children_number.select 99
   dependent_page.content.child_bands.first.select '0-13 years'
   continue
 end
 
-Then(/^I should see an age range error for the other 49 children$/) do
-  expect(page).to have_css('.children_age_select .govuk-error-message', count: 49)
-  expect(dependent_page.content.child_bands.size).to eq(50)
+Then(/^I should see an age range error for the other 98 children$/) do
+  expect(page).to have_css('.children_age_select .govuk-error-message', count: 98)
+  expect(dependent_page.content.child_bands.size).to eq(99)
 end
 
 When(/^I add I have three children$/) do

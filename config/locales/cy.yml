@@ -178,7 +178,7 @@ cy:
             children:
               inclusion: Mae angen i chi ddweud a oes gennych chi blant sy'n dibynnu'n ariannol arnoch chi
             children_number:
-              less_than_or_equal_to: Rhaid i chi roi rhif sy'n 50 neu lai
+              less_than_or_equal_to: Rhaid i chi roi rhif sy'n llai na 100
               not_a_number: Dewiswch nifer y plant sy’n byw gyda chi neu rydych chi’n eu cefnogi’n ariannol
               greater_than: Rhaid i chi nodi rhif sy'n fwy na 0
             children_bands:

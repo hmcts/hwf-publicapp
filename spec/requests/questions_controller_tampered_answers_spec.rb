@@ -19,19 +19,19 @@ RSpec.describe QuestionsController do
       response.body.scan('name="dependent[children_bands][]"').size
     end
 
-    it 'shows at most 50 age boxes when the number is far too high' do
+    it 'shows at most 99 age boxes when the number is far too high' do
       answer(:dependent, children_number: '5000', children_bands: ['one'])
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include('You must enter a number of 50 or less')
-      expect(age_boxes).to eq(50)
+      expect(response.body).to include('You must enter number less than 100')
+      expect(age_boxes).to eq(99)
     end
 
-    it 'offers up to 50 children' do
+    it 'offers up to 99 children' do
       get "/applications/#{app_id}/questions/dependent"
 
-      expect(response.body).to include('<option value="50">50</option>')
-      expect(response.body).not_to include('<option value="51">51</option>')
+      expect(response.body).to include('<option value="99">99</option>')
+      expect(response.body).not_to include('<option value="100">100</option>')
     end
 
     it 'shows the page when the number is negative' do
