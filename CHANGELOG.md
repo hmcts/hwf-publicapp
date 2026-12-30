@@ -6,7 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## 2026-12-30 (public-app-security-updates)
 
-- Logs no longer contain the address lookup OAuth token or applicants' form answers, a failed token request is logged and retried instead of cached, applications the staff app fails to save are reported to Sentry, name/address/identifier checks cover every line of the input, Google Tag Manager never loads without cookie consent, submitting unchanged answers again no longer creates a second application, and the technical help form is limited to 5 requests per visitor in 10 minutes, with length and email checks, every child needs an age range and the page never shows more than 99 (a huge number could exhaust the server's memory), partner details follow the saved answers rather than the request, representative details have a maximum length, and CI and the Fortify scan expose less.
+- Address lookup token is no longer written to the logs
+- A failed address lookup token request is logged and retried, not cached
+- Applicants' form answers are filtered out of the logs
+- Applications the staff app fails to save are reported to Sentry, without personal details
+- Name, address and identifier checks cover every line of the input
+- Google Tag Manager never loads without cookie consent
+- Submitting unchanged answers again no longer creates a second application
+- Technical help form is limited to 5 requests per visitor in 10 minutes
+- Technical help form checks the email format and field lengths
+- Children page never shows more than 99 age boxes, as a huge number could crash the app
+- Every child needs an age range
+- Partner names are checked against the saved answers, not hidden fields
+- Partner date of birth is only used for married applicants with an NI number
+- Representative's organisation and position are limited to 99 characters
+- CI security scanner (ZAP) is only reachable from the Jenkins machine itself
+- CI test reports are no longer published to the public Cucumber site
+- Fortify scan checks the uploader's hash and leaves out `.env` files
 
 ## 2026-12-29 (gem-updates-v85)
 
