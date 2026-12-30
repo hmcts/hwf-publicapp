@@ -248,6 +248,40 @@ RSpec.describe Storage do
     end
   end
 
+  describe '#with_submission_lock' do
+    let(:other_request) { described_class.new(session, app_id) }
+
+    before { stub_const('SubmissionLock::WAIT', 0) }
+
+    it 'runs the block' do
+      expect { |block| storage.with_submission_lock(&block) }.to yield_control
+    end
+
+    it 'does not run the block while another request holds the lock' do
+      other_request.with_submission_lock do
+        expect { |block| expect(storage.with_submission_lock(&block)).to be(false) }.not_to yield_control
+      end
+    end
+
+    it 'does not block another application' do
+      other_request.with_submission_lock do
+        another = described_class.new(session, SecureRandom.uuid)
+        expect(another.with_submission_lock { nil }).to be true
+      end
+    end
+
+    it 'releases the lock when the block raises' do
+      expect { storage.with_submission_lock { raise 'failed' } }.to raise_error('failed')
+      expect(storage.with_submission_lock { nil }).to be true
+    end
+
+    it 'sees what the earlier request stored' do
+      storage.start
+      other_request.submitted_digest = 'abc'
+      storage.with_submission_lock { expect(storage.submitted_digest).to eq 'abc' }
+    end
+  end
+
   describe '#submission_result' do
     let(:result) { { result: true, message: 'HWF-010101' } }
 

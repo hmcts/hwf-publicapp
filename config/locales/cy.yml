@@ -126,6 +126,7 @@ cy:
             legal_representative_address:
               blank: Please enter the address
             legal_representative_organisation_name:
+              too_long: "Rhaid i enw'r sefydliad fod yn llai na 100 o nodau"
               invalid_name: Must not contain special characters
             street:
               blank: Rhowch eich rhif tŷ a stryd
@@ -140,6 +141,7 @@ cy:
               too_long: Rhaid i'r cod tref fod yn llai na 50 o nodau
               invalid_name: Rhaid peidio â chynnwys nodau arbennig
             legal_representative_position:
+              too_long: "Rhaid i'r swydd fod yn llai na 100 o nodau"
               invalid: 'Dim ond llythyrau a bylchau a ganiateir'
         forms/over16:
           attributes:
@@ -176,7 +178,7 @@ cy:
             children:
               inclusion: Mae angen i chi ddweud a oes gennych chi blant sy'n dibynnu'n ariannol arnoch chi
             children_number:
-              less_than: Rhaid i chi roi rhif sy'n llai na 100
+              less_than_or_equal_to: Rhaid i chi roi rhif sy'n llai na 100
               not_a_number: Dewiswch nifer y plant sy’n byw gyda chi neu rydych chi’n eu cefnogi’n ariannol
               greater_than: Rhaid i chi nodi rhif sy'n fwy na 0
             children_bands:
@@ -223,10 +225,14 @@ cy:
           attributes:
             description:
               blank: Disgrifiwch beth hoffech chi siarad amdano.
+              too_long: Rhaid i'r disgrifiad fod yn 2,000 o nodau neu lai
             name:
               blank: Rhowch enw dilys.
+              too_long: Rhaid i'r enw fod yn llai na 100 o nodau
             email:
               blank: Rhowch gyfeiriad e-bost dilys.
+              invalid: Rhowch gyfeiriad e-bost dilys
+              too_long: Rhaid i'r e-bost fod yn llai na 100 o nodau
         forms/home_office:
           attributes:
             ho_number:
@@ -474,6 +480,7 @@ cy:
       link: helpwch ni i wella (agor mewn ffenestr newydd)
       text_html: Rhowch eich barn i ni a %{link}.
     title: Gofynnwch am help technegol
+    too_many: Rydych wedi gofyn am help gormod o weithiau. Arhoswch 10 munud, yna rhowch gynnig arall arni.
   optional: "(Dewisol)"
   questions:
     edit:

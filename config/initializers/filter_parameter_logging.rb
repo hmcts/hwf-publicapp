@@ -5,5 +5,7 @@
 # See the ActiveSupport::ParameterFilter documentation for supported notations and behaviors.
 Rails.application.config.filter_parameters += [
   :passw, :secret, :token, :_key, :crypt, :salt, :certificate, :otp, :ssn, :password, :dob, :national_insurance,
-  :home_office, :personal_detail, :applicant_address, :contact
+  :home_office, :personal_detail, :applicant_address, :contact,
+  :help_request, :legal_representative, :probate, :claim, :income, :savings_and_investment, :benefit,
+  :dependent, :marital_status, 'over16'
 ]

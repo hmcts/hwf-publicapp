@@ -24,7 +24,7 @@ br
       p.govuk-error-message id="children-number-error"
         span.govuk-visually-hidden Error: 
         = @form.errors[:children_number].join(', ')
-    = f.collection_select :children_number, 0..99, :to_i, :to_s, {prompt: t('children_number_blank', scope: @form.i18n_scope)}, { class: "govuk-select #{'govuk-select--error' if @form.errors[:children_number].any?}", 'data-target': 'dependent-children-age-panel', 'aria-describedby': ('children-number-error' if @form.errors[:children_number].present?) }
+    = f.collection_select :children_number, 0..Forms::Dependent::MAXIMUM_CHILDREN, :to_i, :to_s, {prompt: t('children_number_blank', scope: @form.i18n_scope)}, { class: "govuk-select #{'govuk-select--error' if @form.errors[:children_number].any?}", 'data-target': 'dependent-children-age-panel', 'aria-describedby': ('children-number-error' if @form.errors[:children_number].present?) }
 
   fieldset.govuk-fieldset id='dependent-children-age-panel'
     legend.govuk-fieldset__legend{ class="govuk-!-font-weight-bold" } = t("children_age_range", scope: @form.i18n_scope)
@@ -39,7 +39,7 @@ br
         option value="two" selected=(@form.attributes[:children_bands].first == 'two') = t('children_age_band_two', scope: @form.i18n_scope)
 
     - if @form.attributes[:children_number]
-      - (@form.attributes[:children_number]-1).times do |i|
+      - (@form.age_boxes - 1).times do |i|
         .govuk-form-group.children_age_select class=('govuk-form-group--error' if @form.errors["children_bands[#{i+1}]"].any?)
           label.govuk-label for="children_bands" =t('child_age_range', scope: @form.i18n_scope, child_number: i+2)
           - if @form.errors["children_bands[#{i+1}]"].present?

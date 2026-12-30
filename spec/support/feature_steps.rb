@@ -315,6 +315,9 @@ module FeatureSteps
     select 2, from: 'dependent_children_number'
     select '0-13 years', from: 'dependent[children_bands][]'
     click_button 'Continue'
+    # Without JavaScript the other age ranges are asked for after the first Continue.
+    all('select[name="dependent[children_bands][]"]').each { |band| band.select '0-13 years' }
+    click_button 'Continue'
   end
 
   def fill_benefit(benefit = false)

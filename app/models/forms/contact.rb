@@ -5,11 +5,11 @@ module Forms
     attribute :email, :string
     attribute :feedback_opt_in, :boolean, default: false
 
-    email_regex = /\A([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})\z/i
+    EMAIL_REGEX = /\A([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})\z/i
     before_validation :trim_whitespace
 
     validates :email,
-              format: { with: email_regex, allow_blank: true },
+              format: { with: EMAIL_REGEX, allow_blank: true },
               length: { maximum: 99 }
     validates :feedback_opt_in, inclusion: { in: [true, false] }
 

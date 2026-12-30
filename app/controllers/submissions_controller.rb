@@ -21,15 +21,44 @@ class SubmissionsController < ApplicationController
   end
 
   def submit
+    finished = storage.with_submission_lock do
+      already_submitted? ? redirect_to(confirmation_route(online_application)) : send_application
+    end
+    redirect_with_submission_error unless finished
+  end
+
+  def send_application
     response = submit_service.post(online_application)
     storage.submission_result = response
+    storage.submitted_digest = response[:result] ? application_digest : nil
 
     if response[:result]
       redirect_to(confirmation_route(online_application))
     else
-      flash[:error] = I18n.t('.confirmation.submission_error')
-      redirect_to(summary_path)
+      report_failed_save(response)
+      redirect_with_submission_error
     end
+  end
+
+  def report_failed_save(response)
+    Sentry.capture_message('Staff app could not save the application', level: :error, extra: {
+                             staff_app_message: response[:message],
+                             blank_required_fields: online_application.blank_required_fields
+                           })
+  end
+
+  # Changed answers give a different digest, so they are still sent.
+  def already_submitted?
+    storage.submitted_digest == application_digest
+  end
+
+  def application_digest
+    Digest::SHA256.hexdigest(online_application.to_json)
+  end
+
+  def redirect_with_submission_error
+    flash[:error] = I18n.t('.confirmation.submission_error')
+    redirect_to(summary_path)
   end
 
   def statement_params

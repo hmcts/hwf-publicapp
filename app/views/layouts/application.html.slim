@@ -19,8 +19,9 @@
   6
 
 - content_for :after_header
-  noscript
-    iframe src="https://www.googletagmanager.com/ns.html?id=#{Settings.analytics.id}" height="0" width="0" style="display:none;visibility:hidden"
+  - if cookies_accepted?
+    noscript
+      iframe src="https://www.googletagmanager.com/ns.html?id=#{Settings.analytics.id}" height="0" width="0" style="display:none;visibility:hidden"
 
 - content_for :cookie_banner
   = render partial: 'layouts/cookie_banner'

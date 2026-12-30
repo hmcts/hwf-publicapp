@@ -20,15 +20,17 @@ module Forms
     MAXIMUM_AGE = 120
 
     before_validation :dob_dates
-    # rubocop:disable Lint/LiteralAsCondition
-    before_validation :partner_dob_dates, if: :is_married? && :ni_number_present?
-    before_validation :reset_partner_dob, unless: :is_married? && :ni_number_present?
-    # rubocop:enable Lint/LiteralAsCondition
+    before_validation :partner_dob_dates, if: :partner_dob_needed?
+    before_validation :reset_partner_dob, unless: :partner_dob_needed?
 
     validate :dob_age_valid?
-    validate :partner_dob_age_valid?, if: -> { is_married? && ni_number_present? }
+    validate :partner_dob_age_valid?, if: :partner_dob_needed?
 
     private
+
+    def partner_dob_needed?
+      is_married? && ni_number_present?
+    end
 
     def future_date_of_birth
       Time.zone.today - MINIMUM_AGE.years
@@ -142,7 +144,7 @@ module Forms
     def export_params
       {
         date_of_birth: dob_dates,
-        partner_date_of_birth: partner_dob_dates
+        partner_date_of_birth: (partner_dob_dates if partner_dob_needed?)
       }
     end
 

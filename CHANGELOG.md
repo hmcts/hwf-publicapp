@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-30 (public-app-security-updates)
+
+- Address lookup token is no longer written to the logs
+- A failed address lookup token request is logged and retried, not cached
+- Applicants' form answers are filtered out of the logs
+- Applications the staff app fails to save are reported to Sentry, without personal details
+- Name, address and identifier checks cover every line of the input
+- Google Tag Manager never loads without cookie consent
+- Submitting unchanged answers again no longer creates a second application
+- Technical help form is limited to 5 requests per visitor in 10 minutes
+- Technical help form checks the email format and field lengths
+- Children page never shows more than 99 age boxes, as a huge number could crash the app
+- Every child needs an age range
+- Partner names are checked against the saved answers, not hidden fields
+- Partner date of birth is only used for married applicants with an NI number
+- Representative's organisation and position are limited to 99 characters
+- CI security scanner (ZAP) is only reachable from the Jenkins machine itself
+- CI test reports are no longer published to the public Cucumber site
+- Fortify scan checks the uploader's hash and leaves out `.env` files
+
+## 2026-12-29 (gem-updates-v85)
+
+- Security and routine gem/npm updates; old npm resolutions pins removed as they blocked fixes, Sass 2 needed calc() in the font mixins, redis-client held (redis needs 0.31.0), cucumber 12 still held.
+
 ## 2026-12-14 (gem-updates-v84)
 
 - Routine gem/npm updates; puma 8.2 and rexml/trix/uri fix releases applied under 7 days old, cucumber 12 held (multi_test 2 no longer stops Minitest autorun, failing the run).

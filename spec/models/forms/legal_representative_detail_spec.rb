@@ -77,4 +77,18 @@ RSpec.describe Forms::LegalRepresentativeDetail do
     end
 
   end
+
+  [:legal_representative_organisation_name, :legal_representative_position].each do |field|
+    describe "length of #{field}" do
+      it 'allows 99 characters' do
+        expect(described_class.new(params.merge(field => 'a' * 99))).to be_valid
+      end
+
+      it 'rejects 100 characters' do
+        form = described_class.new(params.merge(field => 'a' * 100))
+        form.valid?
+        expect(form.errors[field].first).to include('must be less than 100 characters')
+      end
+    end
+  end
 end

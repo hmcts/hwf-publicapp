@@ -45,8 +45,8 @@ RSpec.describe Forms::Dependent do
           it { is_expected.not_to be_valid }
         end
 
-        context 'when it is less or equal than 99' do
-          let(:children_number) { '4' }
+        context 'when it is 99' do
+          let(:children_number) { '99' }
 
           it { is_expected.to be_valid }
         end
@@ -71,6 +71,36 @@ RSpec.describe Forms::Dependent do
           let(:children_bands) { ["one"] }
 
           it { is_expected.to be_valid }
+        end
+
+        context 'when age ranges do not match children_number' do
+          before { form.calculation_scheme = Rails.configuration.ucd_schema }
+
+          let(:children_number) { '2' }
+
+          context 'when one is missing' do
+            let(:children_bands) { ['one'] }
+
+            it 'reports the missing one' do
+              form.valid?
+              expect(form.errors.attribute_names).to eq([:'children_bands[1]'])
+            end
+          end
+
+          context 'when one is unknown' do
+            let(:children_bands) { %w[one three] }
+
+            it { is_expected.not_to be_valid }
+          end
+
+          context 'when there are too many' do
+            let(:children_bands) { %w[one two two two] }
+
+            it 'ignores the extra ones' do
+              form.valid?
+              expect(form.export).to eql(children: 2, children_age_band: { one: 1, two: 1 })
+            end
+          end
         end
 
         context 'when multiple children_number are supplied with age ranges' do

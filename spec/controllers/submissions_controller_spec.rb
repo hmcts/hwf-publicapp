@@ -17,6 +17,7 @@ RSpec.describe SubmissionsController do
 
   describe 'POST #create' do
     let(:service) { double }
+    let(:lock_free) { true }
     let(:statement) { instance_double(Forms::Statement, valid?: true, signed_by: 'applicant', id: 'statement', update_attributes: true) }
 
     before do
@@ -24,7 +25,10 @@ RSpec.describe SubmissionsController do
       allow(SubmitApplication).to receive(:new).and_return(service)
       allow(service).to receive(:post).with(online_application).and_return(response)
       allow(storage).to receive(:submission_result=)
+      allow(storage).to receive_messages(:submitted_digest => nil, :submitted_digest= => nil)
+      allow(storage).to receive(:with_submission_lock) { |&block| lock_free.tap { |free| block.call if free } }
       allow(storage).to receive(:save_form)
+      allow(Sentry).to receive(:capture_message)
 
       post :create, params: { locale: 'cy', app_id: app_id }
     end
@@ -76,6 +80,10 @@ RSpec.describe SubmissionsController do
 
       end
 
+      it 'does not report to Sentry' do
+        expect(Sentry).not_to have_received(:capture_message)
+      end
+
       it 'stores the result on the session' do
         expect(storage).to have_received(:submission_result=).with(response)
       end
@@ -96,8 +104,29 @@ RSpec.describe SubmissionsController do
 
     end
 
+    context 'when an earlier submission is still running' do
+      let(:lock_free) { false }
+      let(:response) { { result: true } }
+
+      it 'does not send the application' do
+        expect(service).not_to have_received(:post)
+      end
+
+      it 'redirects to the summary page with an error' do
+        expect(flash[:error]).to eql(I18n.t('.confirmation.submission_error'))
+      end
+    end
+
     context 'on a failed response' do
       let(:response) { { result: false, message: 'Failed' } }
+
+      it 'reports the reason and the blank field names to Sentry, without any answers' do
+        expect(Sentry).to have_received(:capture_message).with(
+          'Staff app could not save the application',
+          level: :error,
+          extra: { staff_app_message: 'Failed', blank_required_fields: [:address, :feedback_opt_in] }
+        )
+      end
 
       it 'stores the result on the session' do
         expect(storage).to have_received(:submission_result=).with(response)

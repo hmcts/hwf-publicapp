@@ -17,8 +17,9 @@ module Forms
 
     validates :legal_representative_first_name, presence: true, sensible_name: true, length: { maximum: 49 }
     validates :legal_representative_last_name, presence: true, sensible_name: true, length: { maximum: 49 }
-    validates :legal_representative_organisation_name, allow_blank: true, sensible_name: true
-    validates :legal_representative_position, format: { allow_blank: true, with: /\A[a-zA-Z\s]+\z/ }
+    validates :legal_representative_organisation_name, allow_blank: true, sensible_name: true, length: { maximum: 99 }
+    validates :legal_representative_position, format: { allow_blank: true, with: /\A[a-zA-Z\s]+\z/ },
+                                              length: { maximum: 99 }
 
     email_regex = /\A([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})\z/i
     validates :legal_representative_email,

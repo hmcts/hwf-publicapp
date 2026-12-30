@@ -11,11 +11,17 @@ module Forms
     validates :title, length: { maximum: 9 }
     validates :first_name, presence: true, sensible_name: true, length: { maximum: 49 }
     validates :last_name, presence: true, sensible_name: true, length: { maximum: 49 }
-    validates :partner_first_name, presence: true, sensible_name: true, length: { maximum: 49 },
-                                   if: -> { is_married? && ni_number_present? }
+    validates :partner_first_name, :partner_last_name, sensible_name: true, length: { maximum: 49 }
+    validates :partner_first_name, :partner_last_name, presence: true, if: -> { is_married? && ni_number_present? }
 
-    validates :partner_last_name, presence: true, sensible_name: true, length: { maximum: 49 },
-                                  if: -> { is_married? && ni_number_present? }
+    def permitted_attributes
+      super - [:is_married, :ni_number_present]
+    end
+
+    def use_saved_answers(online_application)
+      self.is_married = online_application.married
+      self.ni_number_present = online_application.ni_number_present
+    end
 
     private
 

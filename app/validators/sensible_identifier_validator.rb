@@ -1,5 +1,5 @@
 class SensibleIdentifierValidator < ActiveModel::EachValidator
-  REGEX = %r{^[a-zA-Z0-9 /\\_-]+$}
+  REGEX = %r{\A[a-zA-Z0-9 /\\_-]+\z}
 
   def validate_each(record, attribute, value)
     return if value.nil? || value == ''
