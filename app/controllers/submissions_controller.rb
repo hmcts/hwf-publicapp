@@ -27,9 +27,17 @@ class SubmissionsController < ApplicationController
     if response[:result]
       redirect_to(confirmation_route(online_application))
     else
+      report_failed_save(response)
       flash[:error] = I18n.t('.confirmation.submission_error')
       redirect_to(summary_path)
     end
+  end
+
+  def report_failed_save(response)
+    Sentry.capture_message('Staff app could not save the application', level: :error, extra: {
+                             staff_app_message: response[:message],
+                             blank_required_fields: online_application.blank_required_fields
+                           })
   end
 
   def statement_params

@@ -4,6 +4,11 @@ class OnlineApplication
   include ActiveModel::Serializers::JSON
   include NullifyBlank
 
+  # Mirrors the validations of OnlineApplication in the staff app.
+  STAFF_APP_REQUIRED = [:date_of_birth, :first_name, :last_name, :address, :postcode, :married,
+                        :min_threshold_exceeded, :benefits, :refund, :email_contact, :phone_contact, :post_contact,
+                        :feedback_opt_in].freeze
+
   attribute :married, :boolean
   attribute :min_threshold_exceeded, :boolean
   attribute :max_threshold_exceeded, :boolean
@@ -84,5 +89,12 @@ class OnlineApplication
 
   def savings_and_investment_extra_required?
     min_threshold_exceeded? && !max_threshold_exceeded?
+  end
+
+  # Names only, never values: these are sent to Sentry.
+  def blank_required_fields
+    fields = STAFF_APP_REQUIRED
+    fields += [:ni_number] if ho_number.blank? && over_16 != false
+    fields.select { |field| self[field].to_s.blank? }
   end
 end

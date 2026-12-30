@@ -49,4 +49,37 @@ RSpec.describe OnlineApplication do
       it { is_expected.to be true }
     end
   end
+
+  describe '#blank_required_fields' do
+    subject { build(:online_application, **complete, **answers).blank_required_fields }
+
+    let(:complete) { { address: '102 Petty France', feedback_opt_in: false } }
+    let(:answers) { {} }
+
+    it { is_expected.to eq [] }
+
+    context 'when required answers are missing' do
+      let(:answers) { { last_name: '', refund: nil } }
+
+      it { is_expected.to eq [:last_name, :refund] }
+    end
+
+    context 'when there is no NI number' do
+      let(:answers) { { ni_number: nil } }
+
+      it { is_expected.to eq [:ni_number] }
+    end
+
+    context 'when there is a Home Office number instead' do
+      let(:answers) { { ni_number: nil, ho_number: 'L123456' } }
+
+      it { is_expected.to eq [] }
+    end
+
+    context 'when the applicant is under 16' do
+      let(:answers) { { ni_number: nil, over_16: false } }
+
+      it { is_expected.to eq [] }
+    end
+  end
 end
