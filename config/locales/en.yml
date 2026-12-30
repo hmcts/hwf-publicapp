@@ -189,6 +189,7 @@ en:
             legal_representative_address:
               blank: Please enter the address
             legal_representative_organisation_name:
+              too_long: "Organisation name must be less than 100 characters"
               invalid_name: Must not contain special characters
             street:
               blank: Enter your house number and street
@@ -203,6 +204,7 @@ en:
               too_long: Town must be less than 50 characters
               invalid_name: Must not contain special characters
             legal_representative_position:
+              too_long: "Position must be less than 100 characters"
               invalid: 'Only letters and spaces are allowed'
         forms/over16:
           attributes:
