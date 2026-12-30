@@ -33,4 +33,11 @@ RSpec.describe SensibleNameValidator do
 
   end
 
+  it 'is not valid when only one line of the input is clean' do
+    expect(TestSensibleName.new(:first_name => "<b>qwe</b>\nname")).not_to be_valid
+  end
+
+  it 'is not valid for an input ending with a line break' do
+    expect(TestSensibleName.new(:first_name => "name\n")).not_to be_valid
+  end
 end
