@@ -17,6 +17,7 @@ RSpec.describe SubmissionsController do
 
   describe 'POST #create' do
     let(:service) { double }
+    let(:lock_free) { true }
     let(:statement) { instance_double(Forms::Statement, valid?: true, signed_by: 'applicant', id: 'statement', update_attributes: true) }
 
     before do
@@ -24,6 +25,8 @@ RSpec.describe SubmissionsController do
       allow(SubmitApplication).to receive(:new).and_return(service)
       allow(service).to receive(:post).with(online_application).and_return(response)
       allow(storage).to receive(:submission_result=)
+      allow(storage).to receive_messages(:submitted_digest => nil, :submitted_digest= => nil)
+      allow(storage).to receive(:with_submission_lock) { |&block| lock_free.tap { |free| block.call if free } }
       allow(storage).to receive(:save_form)
       allow(Sentry).to receive(:capture_message)
 
@@ -99,6 +102,19 @@ RSpec.describe SubmissionsController do
         end
       end
 
+    end
+
+    context 'when an earlier submission is still running' do
+      let(:lock_free) { false }
+      let(:response) { { result: true } }
+
+      it 'does not send the application' do
+        expect(service).not_to have_received(:post)
+      end
+
+      it 'redirects to the summary page with an error' do
+        expect(flash[:error]).to eql(I18n.t('.confirmation.submission_error'))
+      end
     end
 
     context 'on a failed response' do

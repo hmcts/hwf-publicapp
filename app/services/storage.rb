@@ -1,6 +1,7 @@
 class Storage
   class Expired < StandardError; end
   include PageNavigation
+  include SubmissionLock
 
   # All keys are scoped by the cookie session id AND the application id from
   # the URL, so several applications can run side by side in one browser while
