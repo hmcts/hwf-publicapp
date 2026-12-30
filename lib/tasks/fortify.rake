@@ -25,14 +25,15 @@ namespace :fortify_scan do
     uploader_url = "https://github.com/fod-dev/fod-uploader-java/releases/download/v5.4.3/FodUpload.jar"
     system("curl -L -f -o FodUpload.jar #{uploader_url}") || raise("Failed to download FoD uploader")
 
-    # Verify the JAR file was downloaded correctly
-    unless File.exist?('FodUpload.jar') && File.size('FodUpload.jar') > 1000
-      raise("Downloaded FodUpload.jar appears to be invalid (size: #{File.size('FodUpload.jar')} bytes)")
+    # Update together with the version in uploader_url
+    expected_checksum = 'c96a902d768d09d8f6c931ce98d3f51e5b3817aa1ecada62b1ac224cf7bb20dd'
+    unless Digest::SHA256.file('FodUpload.jar').hexdigest == expected_checksum
+      raise("FodUpload.jar is not the expected file")
     end
 
     puts "Packaging source code..."
     # Exclude unnecessary files
-    system("zip -r source.zip . -x '*.git*' -x 'vendor/*' -x 'node_modules/*' -x '*.jar' -x 'tmp/*' -x 'log/*'") || raise("Failed to package source")
+    system("zip -r source.zip . -x '*.git*' -x 'vendor/*' -x 'node_modules/*' -x '*.jar' -x 'tmp/*' -x 'log/*' -x '.env*'") || raise("Failed to package source")
 
     puts "Uploading to Fortify on Demand..."
     fod_username = 'petr.zaparka@hmcts.net'
@@ -41,19 +42,20 @@ namespace :fortify_scan do
     fod_release_id = 131127
 
     upload_cmd = [
-      "java -jar FodUpload.jar",
-      "-portalurl https://emea.fortify.com/",
-      "-apiurl https://api.emea.fortify.com/",
-      "-technologyStackId 17",
-      "-uc #{fod_username} #{fod_pat}",
-      "-tc #{fod_tenant}",
-      "-rid #{fod_release_id}",
-      "-z source.zip",
-      "-ep SubscriptionOnly",
-      "-inProgressScanActionType 2"
-    ].join(" ")
+      "java", "-jar", "FodUpload.jar",
+      "-portalurl", "https://emea.fortify.com/",
+      "-apiurl", "https://api.emea.fortify.com/",
+      "-technologyStackId", "17",
+      "-uc", fod_username, fod_pat,
+      "-tc", fod_tenant,
+      "-rid", fod_release_id.to_s,
+      "-z", "source.zip",
+      "-ep", "SubscriptionOnly",
+      "-inProgressScanActionType", "2"
+    ]
 
-    system(upload_cmd) || raise("Failed to upload to FoD")
+    # Separate arguments, so the shell never reads the token
+    system(*upload_cmd) || raise("Failed to upload to FoD")
 
     puts "Successfully uploaded to Fortify on Demand"
 
