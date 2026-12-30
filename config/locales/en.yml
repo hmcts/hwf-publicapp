@@ -123,7 +123,7 @@ en:
             children:
               inclusion: You need to say whether you have financially dependent children
             children_number:
-              less_than: You must enter number less than 100
+              less_than_or_equal_to: You must enter a number of 50 or less
               not_a_number: Select the number of children that live with you or you're supporting financially
               greater_than: You must enter a number greater than 0
             children_bands:

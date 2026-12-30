@@ -49,9 +49,13 @@ class DependentPage < BasePage
   end
 
   def submit_child_bands
-    content.child_bands.each do |child|
-      child.select '0-13 years'
-    end
+    fill_child_bands
+    # Without JavaScript the other age ranges are asked for after the first Continue.
+    fill_child_bands if page.has_css?('.govuk-error-message', text: 'age range', wait: 0)
+  end
+
+  def fill_child_bands
+    content.child_bands.each { |child| child.select '0-13 years' }
     continue
   end
 end

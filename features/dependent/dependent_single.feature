@@ -23,6 +23,11 @@ Feature: Dependent page
     When I submit the form with 1 child
     Then I should see select child range error message
 
+  @javascript
+  Scenario: Displays an error for each child without an age range
+    When I submit the form with 50 children and one age range
+    Then I should see an age range error for the other 49 children
+
   Scenario: Dependent page timeout (No option)
     When I submit the form with no I do not have any children after a long time
     Then I should see the home page
