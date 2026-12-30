@@ -3,7 +3,7 @@ module AddressLookup
     def access_token(question)
       return unless page_with_address?(question)
 
-      Rails.cache.fetch('address_lookup', expires_in: 290) do
+      Rails.cache.fetch('address_lookup', expires_in: 290, skip_nil: true) do
         uri = URI(Rails.configuration.x.address_lookup.endpoint)
         set_authentication
         lookup_request(uri)
@@ -34,11 +34,10 @@ module AddressLookup
     end
 
     def parse_response(response)
-      if response.is_a?(Net::HTTPSuccess)
-        JSON.parse(response.body).fetch('access_token', nil).tap do |token|
-          Rails.logger.info("[Address Lookup] :: os cred #{response.body} -- token: #{token}")
-        end
-      end
+      return JSON.parse(response.body)['access_token'] if response.is_a?(Net::HTTPSuccess)
+
+      Rails.logger.error("[Address Lookup] token request failed: HTTP #{response.code}")
+      nil
     end
 
     def page_with_address?(question)

@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-30 (public-app-security-updates)
+
+- Address lookup no longer writes its OAuth access token to the logs, and a failed token request is logged and retried instead of cached.
+
 ## 2026-12-14 (gem-updates-v84)
 
 - Routine gem/npm updates; puma 8.2 and rexml/trix/uri fix releases applied under 7 days old, cucumber 12 held (multi_test 2 no longer stops Minitest autorun, failing the run).
