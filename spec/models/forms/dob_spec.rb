@@ -488,5 +488,23 @@ RSpec.describe Forms::Dob do
     it 'returns hash with date_of_birth' do
       expect(subject).to eql(date_of_birth: date_of_birth, partner_date_of_birth: nil)
     end
+
+    context 'when a partner date of birth is sent' do
+      subject(:export) { described_class.new(dates.merge(is_married: married, ni_number_present: true)).export }
+
+      let(:dates) { { day: '01', month: '01', year: '1980', partner_day: '02', partner_month: '02', partner_year: '1981' } }
+
+      context 'when married' do
+        let(:married) { true }
+
+        it { expect(export[:partner_date_of_birth]).to eq(Date.new(1981, 2, 2)) }
+      end
+
+      context 'when single' do
+        let(:married) { false }
+
+        it { expect(export[:partner_date_of_birth]).to be_nil }
+      end
+    end
   end
 end
