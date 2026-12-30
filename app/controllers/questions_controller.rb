@@ -15,7 +15,7 @@ class QuestionsController < ApplicationController
   end
 
   def update
-    form.update_attributes(form_params)
+    fill_form
 
     if form.valid?
       track_step
@@ -28,6 +28,11 @@ class QuestionsController < ApplicationController
   end
 
   private
+
+  def fill_form
+    form.update_attributes(form_params)
+    form.use_saved_answers(online_application)
+  end
 
   def track_step
     @storage.store_page_path(question_path(question, locale: I18n.locale), question)

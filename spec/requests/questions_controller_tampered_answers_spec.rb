@@ -48,4 +48,33 @@ RSpec.describe QuestionsController do
       expect(age_boxes).to eq(3)
     end
   end
+
+  describe 'partner names' do
+    let(:names) { { first_name: 'Ann', last_name: 'Smith', partner_last_name: 'Smith' } }
+
+    before do
+      answer(:national_insurance, ni_number_present: true, number: 'AB123456C')
+      answer(:marital_status, married: true)
+    end
+
+    it 'checks them even when the request says there is no partner or NI number' do
+      answer(:personal_detail, names.merge(partner_first_name: '<b>Bob</b>', is_married: true, ni_number_present: false))
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include('Must not contain special characters')
+    end
+
+    it 'requires them even when the request says there is no partner' do
+      answer(:personal_detail, names.merge(is_married: false, ni_number_present: false))
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include('partner&#39;s first name')
+    end
+
+    it 'accepts valid names' do
+      answer(:personal_detail, names.merge(partner_first_name: 'Bob'))
+
+      expect(response).to have_http_status(:redirect)
+    end
+  end
 end

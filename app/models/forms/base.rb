@@ -37,6 +37,9 @@ module Forms
       attributes
     end
 
+    # Forms that depend on earlier answers take them from here, not from the request.
+    def use_saved_answers(_online_application); end
+
     def permitted_attributes
       self.class.attribute_types.keys.map(&:to_sym)
     end

@@ -86,7 +86,7 @@ RSpec.describe QuestionsController do
   describe 'PUT #update' do
     let(:valid?) { false }
     let(:params) { { question_1: 'AAA', question_2: 'BBB' } }
-    let(:form) { instance_double(Forms::Benefit, id: id, permitted_attributes: params.keys, update_attributes: nil, valid?: valid?, export: exported_form) }
+    let(:form) { instance_double(Forms::Benefit, id: id, permitted_attributes: params.keys, update_attributes: nil, use_saved_answers: nil, valid?: valid?, export: exported_form) }
     let(:exported_form) { double }
 
     let(:next_path) { root_path }
@@ -107,6 +107,10 @@ RSpec.describe QuestionsController do
 
       it 'updates the form with the posted params' do
         expect(form).to have_received(:update_attributes).with(params)
+      end
+
+      it 'gives the form the saved answers' do
+        expect(form).to have_received(:use_saved_answers).with(online_application)
       end
 
       context 'when the form is valid' do
