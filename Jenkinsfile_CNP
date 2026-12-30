@@ -21,7 +21,8 @@ withPipeline(type, product, component) {
   env.ENABLE_COVERAGE='true'
   // random free port should probably be used instead
   env.GOVUK_NOTIFY_API_KEY = 'mocked_in_tests'
-  env.CUCUMBER_PUBLISH_ENABLED = 'true'
+  // keep reports in Jenkins, not on the public reports.cucumber.io
+  env.CUCUMBER_PUBLISH_QUIET = 'true'
 
 
   def installRuby = {
@@ -79,7 +80,7 @@ withPipeline(type, product, component) {
       sh script: 'chmod -R u+w vendor/bundle || true', label: 'Make bundle cache writable for stash'
       installNodeAndAssets()
 
-      sh script: 'docker run -d --name zap -p 8080:8080 ghcr.io/zaproxy/zaproxy zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.disablekey=true', label: 'Start ZAP'
+      sh script: 'docker run -d --name zap -p 127.0.0.1:8080:8080 ghcr.io/zaproxy/zaproxy zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.disablekey=true', label: 'Start ZAP'
       sh script: 'sleep 15', label: 'Wait for ZAP to start'
       env.ZAP_SCAN = 'true'
       env.SE_MANAGER_OFFLINE = 'true'
